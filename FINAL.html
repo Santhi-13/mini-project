@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anti Theft Protection + Smart Lock + Alarm System</title>
+<style>
+/* ---------- Global ---------- */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Arial,sans-serif;background:#f8f9fa;color:#333;}
+a{text-decoration:none;color:inherit;}
+
+/* ---------- Login Page ---------- */
+#loginPage{
+  display:flex;justify-content:center;align-items:center;
+  height:100vh;background:linear-gradient(120deg,#2c3e50,#34495e);
+}
+.login-box{
+  background:rgba(255,255,255,0.1);padding:30px;border-radius:10px;
+  text-align:center;box-shadow:0 0 15px rgba(0,0,0,0.4);backdrop-filter:blur(10px);color:#fff;
+}
+.login-box h2{margin-bottom:20px;color:#01c8b2;}
+.login-box input{width:100%;padding:10px;margin:8px 0;border:none;border-radius:5px;}
+.login-box button{width:100%;padding:10px;border:none;background:#01c8b2;color:#fff;font-weight:bold;border-radius:5px;cursor:pointer;}
+.login-box button:hover{background:#00a896;}
+.error{color:#ff4d4d;margin-top:10px;}
+
+/* ---------- Home Page ---------- */
+#homePage{display:none;}
+header{background:#2c3e50;color:#fff;padding:30px 0 15px;text-align:center;}
+nav{background:#34495e;padding:10px 0;text-align:center;}
+nav a{color:#fff;margin:0 20px;font-weight:bold;}
+nav a:hover{color:#01c8b2;}
+
+.hero{
+  background:linear-gradient(to right,#34495e80,#2c3e5080),
+     url('https://images.unsplash.com/photo-1616792741526-3f864f14fba7?auto=format&fit=crop&w=800&q=80')
+     no-repeat center/cover;
+  color:#fff;padding:80px 20px;text-align:center;
+}
+.hero-content{background:rgba(34,49,63,.7);padding:25px 40px;border-radius:12px;display:inline-block;box-shadow:0 0 20px rgba(0,0,0,0.4);}
+.hero-content h1{font-size:40px;font-weight:bold;color:#01c8b2;margin-bottom:10px;}
+
+.section-title{text-align:center;margin:40px 0 15px;font-size:26px;color:#2c3e50;}
+.products{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;padding:20px;}
+.product{background:#fff;width:260px;border-radius:8px;box-shadow:0 4px 8px rgba(0,0,0,0.1);padding:15px;text-align:center;}
+.product img{width:100%;height:150px;object-fit:cover;border-radius:5px;}
+
+footer{background:#2c3e50;color:#fff;text-align:center;padding:20px;margin-top:40px;}
+.tab-section{display:none;max-width:900px;margin:30px auto;padding:20px;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.07);}
+.tab-section.active{display:block;}
+.tab-buttons{text-align:center;margin:20px 0;}
+.tab-buttons button{
+  background:#34495e;color:#fff;border:none;border-radius:5px;
+  padding:10px 20px;margin:0 10px;cursor:pointer;
+}
+.tab-buttons button.active,.tab-buttons button:hover{background:#01c8b2;color:#2c3e50;}
+
+/* ---------- Smart Lock Panel ---------- */
+.smartlock-main{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;}
+.card{
+  background:#fff;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.1);
+  flex:1 1 280px;max-width:400px;padding:1rem;
+}
+.card h3{margin-top:0;}
+input,button{margin:.5rem 0;padding:.5rem;width:100%;}
+table{width:100%;border-collapse:collapse;}
+th,td{border:1px solid #ccc;padding:.4rem;text-align:left;font-size:14px;}
+video{width:100%;border-radius:8px;background:#000;}
+
+@media(max-width:800px){
+  .products{flex-direction:column;align-items:center;}
+  .product{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Login Page ===== -->
+<div id="loginPage">
+  <div class="login-box">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+    <p id="errorMsg" class="error"></p>
+  </div>
+</div>
+
+<!-- ===== Home Page ===== -->
+<div id="homePage">
+  <header>
+    <h1>Anti Theft Protection</h1>
+    <p>Complete Home & Property Security Solutions</p>
+  </header>
+
+  <nav>
+    <a href="#" onclick="showTab('home'); return false;">Home</a>
+    <a href="#" onclick="showTab('products'); return false;">Products</a>
+    <a href="#" onclick="showTab('smartlock'); return false;">Smart Lock</a>
+    <a href="#" onclick="showTab('about'); return false;">About</a>
+    <a href="#" onclick="logout(); return false;">Logout</a>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-content">
+      <h1>How to Reduce Theft</h1>
+      <p>Use smart security systems to prevent and detect intrusions effectively.</p>
+    </div>
+  </div>
+
+
+  <!-- Sections -->
+  <section id="home" class="tab-section active">
+    <h2 class="section-title">Welcome to Anti Theft Protection</h2>
+    <p style="text-align:center;">We provide modern security solutions for your home and business.</p>
+  </section>
+
+  <section id="products" class="tab-section">
+    <h2 class="section-title">Our Products</h2>
+    <div class="products">
+      <div class="product">
+        <img src="camera.jpg" alt="Smart Camera">
+        <h3>Smart Camera</h3>
+        <p>Provides live monitoring and captures intruder images in real time.</p>
+      </div>
+      <div class="product">
+        <img src="lock.jpg" alt="Smart Lock">
+        <h3>Smart Lock</h3>
+        <p>Access your home remotely and monitor entry logs securely.</p>
+      </div>
+      <div class="product">
+        <img src="alarm.jpg" alt="Alarm System">
+        <h3>Alarm System</h3>
+        <p>Instant alerts and loud alarms triggered by intruders.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Smart Lock + Alarm System ===== -->
+  <section id="smartlock" class="tab-section">
+    <h2 class="section-title">Smart Lock – Control Panel & Alarm Demo</h2>
+    <main class="smartlock-main">
+      <!-- Authentication -->
+      <section class="card">
+        <h3>Authenticate</h3>
+        <input id="email" type="email" placeholder="Email">
+        <input id="pwd" type="password" placeholder="Password">
+        <button id="registerBtn">Register (demo)</button>
+        <button id="loginBtn">Login</button>
+      </section>
+
+      <!-- Camera -->
+      <section class="card">
+        <h3>Face Unlock (camera)</h3>
+        <video id="videoPreview" autoplay playsinline muted></video>
+        <button id="startCamBtn">Start Camera</button>
+        <button id="captureFaceBtn">Capture & Verify</button>
+      </section>
+
+      <!-- Lock controls -->
+      <section class="card">
+        <h3>Lock Controls</h3>
+        <button id="toggleLock">Toggle Lock</button>
+        <button id="forceUnlock">Force Unlock</button>
+      </section>
+
+      <!-- Logs -->
+      <section class="card" style="flex:1 1 100%;">
+        <h3>Entry Logs</h3>
+        <table>
+          <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Result</th></tr></thead>
+          <tbody id="logTable"></tbody>
+        </table>
+      </section>
+
+      <!-- Alarm -->
+      <section id="alarm-system" class="card" style="flex:1 1 100%;">
+        <h3>Alarm System — Instant Alerts</h3>
+        <p>Trigger loud alarms, push notifications, and send alert info to your server.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="simulateIntrusionBtn">Simulate Intrusion</button>
+          <button id="ackAlarmBtn" disabled>Acknowledge Alarm</button>
+          <button id="testNotificationBtn">Test Notification Permission</button>
+          <label style="display:flex;align-items:center;gap:8px;margin-left:16px;">
+            <input type="checkbox" id="enableVibrate"> Enable Vibrate (mobile)
+          </label>
+        </div>
+        <div id="alarmModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);align-items:center;justify-content:center;z-index:9999;">
+          <div style="background:#fff;padding:20px;border-radius:10px;max-width:520px;width:90%;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,0.4);">
+            <h2 style="color:#c62828;margin-bottom:8px;">⚠️ INTRUSION DETECTED</h2>
+            <p id="alarmDetails">Location: Front Door — Motion sensor triggered</p>
+            <div style="display:flex;gap:10px;justify-content:center;margin-top:12px;">
+              <button id="silenceAlarmBtn">Silence Alarm</button>
+              <button id="dismissModalBtn">Dismiss</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <!-- ===== About ===== -->
+  <section id="about" class="tab-section">
+    <h2 class="section-title">About My Project</h2>
+    <div style="max-width:800px;margin:0 auto;line-height:1.6;font-size:16px;">
+      <p>This project is designed to provide <b>anti-theft protection</b> using smart technologies. It combines three major security features:</p>
+      <ul style="margin:15px 0 15px 25px;">
+        <li><b>Smart Camera</b> – allows live video monitoring, captures pictures of intruders, and sends alerts.</li>
+        <li><b>Smart Lock</b> – provides keyless entry, remote access, and ensures secure locking to prevent unauthorized access.</li>
+        <li><b>Alarm System</b> – raises instant alerts with loud sirens and notifications when suspicious activity is detected.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Anti Theft Protection | All Rights Reserved</p>
+  </footer>
+</div>
+
+<script>
+/* ===== Login ===== */
+document.getElementById("loginForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  if(username.value==="admin" && password.value==="1234"){
+    loginPage.style.display="none"; homePage.style.display="block";
+  } else errorMsg.textContent="Invalid username or password!";
+});
+function logout(){
+  homePage.style.display="none"; loginPage.style.display="flex";
+  loginForm.reset(); errorMsg.textContent="";
+}
+
+/* ===== Tabs ===== */
+function showTab(tab){
+  document.querySelectorAll(".tab-section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(tab).classList.add("active");
+  document.querySelectorAll(".tab-buttons button").forEach(b=>b.classList.remove("active"));
+  const order=['home','products','smartlock','about','contact'];
+  document.querySelectorAll(".tab-buttons button")[order.indexOf(tab)].classList.add("active");
+}
+
+/* ===== Smart Lock Features (Auth, Camera, Logs, Alarm) ===== */
+// Auth
+async function hashPassword(pw,salt){
+  const enc=new TextEncoder();
+  const key=await crypto.subtle.importKey('raw',enc.encode(pw),{name:'PBKDF2'},false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:100000,hash:'SHA-256'},key,256);
+  return btoa(String.fromCharCode(...new Uint8Array(bits)));
+}
+function logEntry(user,action,result){
+  const row=document.createElement('tr');
+  row.innerHTML=`<td>${new Date().toLocaleString()}</td><td>${user||'—'}</td><td>${action}</td><td>${result}</td>`;
+  logTable.appendChild(row);
+}
+registerBtn.onclick=async ()=>{
+  if(!email.value||!pwd.value) return alert('Enter email & password');
+  const salt=crypto.getRandomValues(new Uint8Array(16));
+  const hash=await hashPassword(pwd.value,salt);
+  localStorage.setItem('userDemo',JSON.stringify({email:email.value,hash,salt:Array.from(salt)}));
+  logEntry(email.value,'register','ok'); alert('Registered (demo) – now login');
+};
+loginBtn.onclick=async ()=>{
+  const rec=JSON.parse(localStorage.getItem('userDemo')||'{}');
+  if(!rec.email) return alert('No demo user registered yet.');
+  const hash=await hashPassword(pwd.value,new Uint8Array(rec.salt));
+  if(hash===rec.hash && email.value.trim()===rec.email){
+    logEntry(rec.email,'login','success'); alert('Login success (demo)');
+  } else { logEntry(email.value,'login','fail'); alert('Login failed'); }
+};
+
+// Camera
+let mediaStream=null;
+startCamBtn.onclick=async ()=>{
+  if(mediaStream){ mediaStream.getTracks().forEach(t=>t.stop()); videoPreview.srcObject=null; mediaStream=null; startCamBtn.textContent='Start Camera'; return;}
+  try{ mediaStream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480}});
+    videoPreview.srcObject=mediaStream; startCamBtn.textContent='Stop Camera';
+  }catch(e){alert('Camera error: '+e.message);}
+};
+captureFaceBtn.onclick=()=>{
+  if(!mediaStream) return alert('Start camera first.');
+  logEntry(email.value||'—','face capture','captured (demo)');
+  alert('Face captured (demo only)');
+};
+
+// Lock
+toggleLock.onclick=()=>{logEntry(email.value||'—','toggle lock','command'); alert('Toggle issued');};
+forceUnlock.onclick=()=>{logEntry(email.value||'—','force unlock','command'); alert('Force unlock issued');};
+
+// Alarm
+const simulateBtn=document.getElementById('simulateIntrusionBtn');
+const ackBtn=document.getElementById('ackAlarmBtn');
+const alarmModal=document.getElementById('alarmModal');
+const alarmDetails=document.getElementById('alarmDetails');
+const silenceAlarmBtn=document.getElementById('silenceAlarmBtn');
+const dismissModalBtn=document.getElementById('dismissModalBtn');
+let alarmActive=false;
+simulateBtn.onclick=()=>{ alarmActive=true; alarmModal.style.display='flex'; alarmDetails.textContent='Intrusion detected at '+new Date().toLocaleTimeString(); logEntry('system','alarm','triggered'); ackBtn.disabled=false; };
+ackBtn.onclick=()=>{ alarmActive=false; alarmModal.style.display='none'; logEntry('system','alarm','acknowledged'); ackBtn.disabled=true; };
+silenceAlarmBtn.onclick=()=>{ alarmActive=false; alarmModal.style.display='none'; logEntry('system','alarm','silenced'); };
+dismissModalBtn.onclick=()=>{ alarmActive=false; alarmModal.style.display='none'; logEntry('system','alarm','dismissed'); };
+</script>
+</body>
+</html>
